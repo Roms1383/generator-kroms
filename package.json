@@ -21,7 +21,7 @@
     "fixed-width-string": "^2.0.0",
     "generator-license": "^5.7.1",
     "ramda": "^0.32.0",
-    "readdirp": "4.1.2",
+    "readdirp": "5.1.1",
     "semver": "^7.3.5",
     "yeoman-generator": "^10.3.1",
     "yosay": "^3.0.0"
