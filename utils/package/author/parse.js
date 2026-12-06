@@ -1,7 +1,7 @@
-const R = require('ramda')
+import * as R from 'ramda'
 const WEBSITE = /(?<=\()(.+)(?=\))/
 const EMAIL = /(?<=<)(.+)(?=>)/
-module.exports = string => {
+export default function (string) {
   const website = R.path(['0'], string.match(WEBSITE))
   const email = R.path(['0'], string.match(EMAIL))
   const name = string

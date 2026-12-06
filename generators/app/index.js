@@ -1,12 +1,16 @@
-require('dotenv').config()
-const fs = require('fs')
-const R = require('ramda')
-const chalk = require('chalk')
-const yosay = require('yosay')
-const semver = require('semver')
-const lockfile = require('@yarnpkg/lockfile')
-const Generator = require('../../utils/generator')
-module.exports = class extends Generator {
+import 'dotenv/config'
+
+import fs from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import * as R from 'ramda'
+import chalk from 'chalk'
+import yosay from 'yosay'
+import semver from 'semver'
+import lockfile from '@yarnpkg/lockfile'
+
+import Generator from '../../utils/generator/index.js'
+
+export default class extends Generator {
   _validate () {
     const none = !this.package.fs.exists()
     if (none) this.fail('no package.json could be found', 'please initialize your repository first', 'yarn init -y')
@@ -88,31 +92,31 @@ module.exports = class extends Generator {
     // compose generators
     this.task('this generator is composed of these utilities')
     // license
-    this.composeWith(require.resolve('../license'), options)
+    this.composeWith(fileURLToPath(new URL('../license')), options)
     // readme
-    this.composeWith(require.resolve('../readme'), options)
+    this.composeWith(fileURLToPath(new URL('../readme')), options)
     // gitignore
-    this.composeWith(require.resolve('../gitignore'), options)
+    this.composeWith(fileURLToPath(new URL('../gitignore')), options)
     // node version manager
-    this.composeWith(require.resolve('../nvm'), options)
+    this.composeWith(fileURLToPath(new URL('../nvm')), options)
     // dependency manager
-    this.composeWith(require.resolve('../renovate'), options)
+    this.composeWith(fileURLToPath(new URL('../renovate')), options)
     // files lint
-    this.composeWith(require.resolve('../lint'), options)
+    this.composeWith(fileURLToPath(new URL('../lint')), options)
     // code tests
-    this.composeWith(require.resolve('../jest'), options)
+    this.composeWith(fileURLToPath(new URL('../jest')), options)
     // code coverage
-    this.composeWith(require.resolve('../codacy'), options)
+    this.composeWith(fileURLToPath(new URL('../codacy')), options)
     // automated actions on git staged files
-    this.composeWith(require.resolve('../lint-staged'), options)
+    this.composeWith(fileURLToPath(new URL('../lint-staged')), options)
     // commit message compliancy
-    this.composeWith(require.resolve('../commitlint'), options)
+    this.composeWith(fileURLToPath(new URL('../commitlint')), options)
     // CI/CD
-    this.composeWith(require.resolve('../travis'), options)
+    this.composeWith(fileURLToPath(new URL('../travis')), options)
     // semantic release
-    this.composeWith(require.resolve('../semantic-release'), options)
+    this.composeWith(fileURLToPath(new URL('../semantic-release')), options)
     // automated git hooks
-    this.composeWith(require.resolve('../husky'), options)
+    this.composeWith(fileURLToPath(new URL('../husky')), options)
   }
 
   configuring () {

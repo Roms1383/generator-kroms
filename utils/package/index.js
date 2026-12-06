@@ -1,5 +1,5 @@
-const fs = require('./fs')
-const scoped = require('./scoped')
+import fs from 'node:fs'
+import scoped from './scoped.js'
 const name = require('./name')
 const version = require('./version')
 const author = require('./author')
@@ -13,7 +13,7 @@ const dependencies = require('./dependencies')
 const devDependencies = require('./devDependencies')
 const peerDependencies = require('./peerDependencies')
 const scripts = require('./scripts')
-module.exports = context => ({
+export default context => ({
   fs: fs(context),
   scoped,
   name: name(context),

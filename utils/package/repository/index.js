@@ -1,6 +1,6 @@
 const fs = require('../fs')
-const parse = require('./parse')
-module.exports = context => ({
+import parse from './parse.js'
+export default context => ({
   get: () => {
     const repository = fs(context).get('repository')
     if (typeof repository === 'string') return parse(repository)

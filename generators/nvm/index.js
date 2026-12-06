@@ -1,5 +1,5 @@
-const Generator = require('../../utils/generator')
-module.exports = class extends Generator {
+import Generator from '../../utils/generator/index.js'
+export default class extends Generator {
   initializing () {
     this.introduce('💻 nvm')
   }

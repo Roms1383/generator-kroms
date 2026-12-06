@@ -1,5 +1,5 @@
-const { readdirSync } = require('fs')
-const { readdirpPromise: readdirp } = require('readdirp')
+import { readdirSync } from 'node:fs'
+import { readdirp } from 'readdirp'
 
 const excluded = new Set([
   '.git',
@@ -8,16 +8,28 @@ const excluded = new Set([
   'my-tests'
 ])
 
-const file = async (filename, root = '.', recursive = false) => recursive
-  ? readdirp(root, {
-    fileFilter: filename,
+export const file = async (filename, root = '.', recursive = false) => {
+  if (!recursive) {
+    return readdirSync(root).includes(filename)
+  }
+
+  for await (const entry of readdirp(root, {
+    fileFilter: ({ basename }) => basename === filename,
     type: 'files_directories'
-  }).then(results => results.length > 0)
-  : readdirSync(root).includes(filename)
+  })) {
+    return true
+  }
 
-const files = async (extension, root = '.') => readdirp(root, {
-  fileFilter: ({ basename }) => basename.endsWith(`.${extension}`),
-  directoryFilter: ({ basename }) => !excluded.has(basename)
-}).then(results => results.length > 0)
+  return false
+}
 
-module.exports = { file, files }
+export const files = async (extension, root = '.') => {
+  for await (const entry of readdirp(root, {
+    fileFilter: ({ basename }) => basename.endsWith(`.${extension}`),
+    directoryFilter: ({ basename }) => !excluded.has(basename)
+  })) {
+    return true
+  }
+
+  return false
+}

@@ -1,4 +1,4 @@
-const parse = require('./parse')
+import parse from './parse.js'
 describe('parse', () => {
   it('correctly formatted', () => {
     const content = '# module\n\ndescription\n\n*****\n\nsomething\n\n*****\n\n**footer**'

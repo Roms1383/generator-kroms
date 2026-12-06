@@ -1,4 +1,4 @@
-const { file, files } = require('.')
+import { file, files } from './index.js'
 describe('introspect', () => {
   describe('file', () => {
     it('with existing file', async () => {

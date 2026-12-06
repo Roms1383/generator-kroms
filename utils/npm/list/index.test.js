@@ -1,4 +1,4 @@
-const list = require('.')
+import list from './index.js'
 describe('latest', () => {
   it('dependency versions', async () => {
     const versions = await list('generator-kroms')

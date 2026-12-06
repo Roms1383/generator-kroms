@@ -1,5 +1,5 @@
-const chalk = require('chalk')
-const boxen = require('boxen')
+import chalk from 'chalk'
+import boxen from 'boxen'
 const arrayify = variable => Array.isArray(variable) ? variable : [variable]
 const box = (message,
   options = {
@@ -22,4 +22,4 @@ const warn = (title, causes, suggestion = undefined, solutions = undefined) => m
 const prevent = (title, causes, suggestion = undefined, solutions = undefined) => multiline('🚫', title, causes, suggestion, solutions)
 const recommended = (causes, suggestion = undefined, solutions = undefined) => warn('missing', causes, suggestion, solutions)
 const mandatory = (causes, suggestion = undefined, solutions = undefined) => prevent('missing', causes, suggestion, solutions)
-module.exports = { box, warn, prevent, recommended, mandatory }
+export { box, warn, prevent, recommended, mandatory }

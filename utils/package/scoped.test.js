@@ -1,4 +1,4 @@
-const scoped = require('./scoped')
+import scoped from './scoped.js'
 describe('scoped', () => {
   it('scoped package', () => {
     expect(scoped('generator-kroms')).toBe(false)

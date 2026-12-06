@@ -1,4 +1,4 @@
-const latest = require('.')
+import latest from './index.js'
 describe('latest', () => {
   it('existing package version', () => {
     const version = latest('eslint-config-kroms')

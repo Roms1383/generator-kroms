@@ -1,6 +1,6 @@
-const R = require('ramda')
-const fs = require('./fs')
-module.exports = context => ({
+import * as R from 'ramda'
+import fs from 'node:fs'
+export default context => ({
   get: (alias) => alias
   ? R.path(['scripts', alias], fs(context).readJSON())
   : fs(context).get('scripts'),

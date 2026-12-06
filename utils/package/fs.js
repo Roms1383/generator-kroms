@@ -1,4 +1,4 @@
-const R = require('ramda')
+import * as R from 'ramda'
 const NAME = 'package.json'
 const arrayify = require('../arrayify')
 const reorder = require('../reorder')

@@ -1,5 +1,5 @@
 const fs = require('../fs')
-const parse = require('./parse')
+import parse from './parse.js'
 module.exports = context => {
   const get = () => {
     const author = fs(context).get('author')

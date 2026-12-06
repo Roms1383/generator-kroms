@@ -1,4 +1,4 @@
-const parse = require('./parse')
+import parse from './parse.js'
 const sample = `{ eslint: '^5.16.0',
 'eslint-config-standard': '^12.0.0',
 'eslint-plugin-import': '^2.17.3',

@@ -1,4 +1,4 @@
-const parse = require('./parse')
+import parse from './parse.js'
 describe('parse', () => {
   it('none', () => {
     const { name = undefined, email = undefined, website = undefined } = parse('')

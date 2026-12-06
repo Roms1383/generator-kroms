@@ -1,6 +1,6 @@
-const chalk = require('chalk')
-const Generator = require('../../utils/generator')
-module.exports = class extends Generator {
+import chalk from 'chalk'
+import Generator from '../../utils/generator/index.js'
+export default class extends Generator {
   initializing () {
     this.introduce('🚀 semantic-release')
   }

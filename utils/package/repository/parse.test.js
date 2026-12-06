@@ -1,4 +1,4 @@
-const parse = require('./parse')
+import parse from './parse.js'
 describe('parse', () => {
   it('correctly formatted', () => {
     expect(parse('https://github.com/Roms1383/generator-kroms')).toEqual({ owner: 'Roms1383', repository: 'generator-kroms' })

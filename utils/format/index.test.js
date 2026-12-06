@@ -1,5 +1,5 @@
-const chalk = require('chalk')
-const { mandatory, recommended } = require('.')
+import chalk from 'chalk'
+import { mandatory, recommended } from './index.js'
 describe('format', () => {
   describe('mandatory, recommended', () => {
     it('cause', () => {

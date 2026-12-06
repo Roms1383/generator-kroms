@@ -1,4 +1,4 @@
-const arrayify = require('.')
+import arrayify from '../arrayify/index.js'
 describe('arrayify', () => {
   it('with nil', () => {
     expect(arrayify(undefined)).toEqual(undefined)

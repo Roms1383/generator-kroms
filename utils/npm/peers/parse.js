@@ -1,6 +1,6 @@
 const REMOVE = /[\s{}']/gm
 const REPLACE = /[:]/gm
-module.exports = (output, versioned = true) => {
+export default function (output, versioned = true) {
   if (!output) return []
   const peers = output
   .replace(REMOVE, '')

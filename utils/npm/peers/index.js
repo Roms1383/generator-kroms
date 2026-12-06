@@ -1,5 +1,5 @@
 const fetch = require('./fetch')
-const parse = require('./parse')
+import parse from './parse.js'
 module.exports = async dependency => {
   const output = await fetch(dependency)
   return parse(output)

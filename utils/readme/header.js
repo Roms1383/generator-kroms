@@ -1,4 +1,4 @@
-const R = require('ramda')
+import * as R from 'ramda'
 const arrayify = require('../arrayify')
 module.exports = (context, options) => {
   const optional = {}

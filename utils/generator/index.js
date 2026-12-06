@@ -1,4 +1,4 @@
-const chalk = require('chalk')
+import chalk from 'chalk'
 const Yeoman = require('yeoman-generator')
 const format = require('../format')
 module.exports = class Generator extends Yeoman {

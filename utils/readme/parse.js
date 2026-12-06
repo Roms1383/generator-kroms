@@ -1,4 +1,4 @@
-module.exports = (content, delimiter = '*****') => {
+export default function (content, delimiter = '*****') {
   if (!content) return undefined
   const starts = content.indexOf(delimiter)
   const ends = content.lastIndexOf(delimiter)

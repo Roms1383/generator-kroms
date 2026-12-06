@@ -1,2 +1,6 @@
-const execa = require('execa')
-module.exports = dependency => JSON.parse(execa.commandSync(`npm view ${dependency} versions --json`).stdout)
+import { execaSync } from "execa";
+export default function (dependency) {
+  return JSON.parse(
+    execaSync("npm", ["view", `${dependency}`, "versions", "--json"]).stdout,
+  );
+}

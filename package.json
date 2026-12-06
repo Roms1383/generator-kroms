@@ -12,16 +12,21 @@
   "keywords": [
     "yeoman-generator"
   ],
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
   "dependencies": {
     "@yarnpkg/lockfile": "^1.1.0",
     "axios": "^1.22.0",
-    "boxen": "5.1.2",
+    "boxen": "9.0.0",
+    "chalk": "^6.0.1",
     "dotenv": "^18.0.10",
-    "execa": "5.1.1",
+    "execa": "10.2.1",
     "fixed-width-string": "^2.0.0",
     "generator-license": "^5.7.1",
     "ramda": "^0.32.0",
-    "readdirp": "4.1.2",
+    "readdirp": "5.1.1",
     "semver": "^7.3.5",
     "yeoman-generator": "^10.3.1",
     "yosay": "^3.0.0"
@@ -52,7 +57,7 @@
   },
   "scripts": {
     "lint": "yarn eslint '**/*.js' && yarn remark .",
-    "test": "yarn jest",
+    "test": "node --disable-warning=ExperimentalWarning --experimental-vm-modules ./node_modules/jest/bin/jest.js",
     "coverage": "cat ./coverage/lcov.info | codacy-coverage",
     "release": "yarn semantic-release",
     "prepare": "husky install"

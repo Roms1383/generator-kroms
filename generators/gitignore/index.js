@@ -1,6 +1,6 @@
-const axios = require('axios')
-const Generator = require('../../utils/generator')
-module.exports = class extends Generator {
+import axios from 'axios'
+import Generator from '../../utils/generator/index.js'
+export default class extends Generator {
   initializing () {
     this.introduce('🙈 gitignore')
   }

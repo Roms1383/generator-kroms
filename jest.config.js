@@ -1,4 +1,5 @@
-module.exports = async () => ({
+export default {
   verbose: true,
-  testEnvironment: 'node'
-})
+  testEnvironment: 'node',
+  transform: {}
+}
