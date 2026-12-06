@@ -15,7 +15,7 @@
   "dependencies": {
     "@yarnpkg/lockfile": "^1.1.0",
     "axios": "^1.22.0",
-    "boxen": "5.1.2",
+    "boxen": "9.0.0",
     "dotenv": "^18.0.10",
     "execa": "5.1.1",
     "fixed-width-string": "^2.0.0",
