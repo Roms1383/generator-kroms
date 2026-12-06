@@ -1,31 +1,29 @@
 name: build
 on: [push]
 env:
-  NPM: '6.14.8'
-  YARN: '1.22.5'
+  NPM: '12.2.3'
+  YARN: '1.22.22'
+
+permissions:
+  contents: read
+
 jobs:
   lint:
     name: Lint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v1
-      - name: Read .nvmrc
-        run: echo "##[set-output name=NVMRC;]$(cat .nvmrc)"
-        id: nvm
+        uses: actions/checkout@v7
       - name: Use Node.js
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
-          node-version: "${{ steps.nvm.outputs.NVMRC }}"
-      - name: Use NPM and Yarn
-        run: |
-          npm i -g npm@$NPM
-          curl -o- -L https://yarnpkg.com/install.sh | bash -s -- --version $YARN
-          export PATH="$HOME/.yarn/bin:$PATH"
+          node-version-file: '.nvmrc'
+      - name: Install Yarn
+        run: npm install --global yarn@$YARN
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
       - name: Lint files
-        run: |
-          yarn
-          yarn lint
+        run: yarn lint
         env:
           CI: true
   test:
@@ -33,23 +31,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v1
-      - name: Read .nvmrc
-        run: echo "##[set-output name=NVMRC;]$(cat .nvmrc)"
-        id: nvm
+        uses: actions/checkout@v7
       - name: Use Node.js
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v7
         with:
-          node-version: "${{ steps.nvm.outputs.NVMRC }}"
-      - name: Use NPM and Yarn
-        run: |
-          npm i -g npm@$NPM
-          curl -o- -L https://yarnpkg.com/install.sh | bash -s -- --version $YARN
-          export PATH="$HOME/.yarn/bin:$PATH"
+          node-version-file: '.nvmrc'
+      - name: Install Yarn
+        run: npm install --global yarn@$YARN
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
       - name: Unit test
-        run: |
-          yarn
-          yarn test
+        run: yarn test
         env:
           CI: true
   release:
@@ -57,26 +49,32 @@ jobs:
     if: github.ref == 'refs/heads/master'
     needs: [lint, test]
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
+
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v1
-      - name: Read .nvmrc
-        run: echo "##[set-output name=NVMRC;]$(cat .nvmrc)"
-        id: nvm
-      - name: Use Node.js
-        uses: actions/setup-node@v1
+        uses: actions/checkout@v7
         with:
-          node-version: "${{ steps.nvm.outputs.NVMRC }}"
-      - name: Use NPM and Yarn
+          fetch-depth: 0
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          package-manager-cache: false
+      - name: Install NPM and Yarn
         run: |
-          npm i -g npm@$NPM
-          curl -o- -L https://yarnpkg.com/install.sh | bash -s -- --version $YARN
-          export PATH="$HOME/.yarn/bin:$PATH"
+          npm install --global npm@$NPM yarn@$YARN
+          npm --version
+          yarn --version
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
       - name: Publish release
-        run: |
-          yarn
-          yarn release
+        run: yarn release
         env:
           CI: true
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
