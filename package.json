@@ -53,7 +53,7 @@
     "semantic-release-kroms": "^2.0.4"
   },
   "peerDependencies": {
-    "yo": "^4.3.0"
+    "yo": "^4.3.0 || ^8.0.0"
   },
   "scripts": {
     "lint": "yarn eslint '**/*.js' && yarn remark .",
