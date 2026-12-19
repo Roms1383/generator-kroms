@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
-    "@semantic-release/github": "^12.0.11",
+    "@semantic-release/github": "^13.0.0",
     "@semantic-release/npm": "^13.2.0",
     "codacy-coverage": "^3.4.0",
     "commitlint-config-kroms": "^2.0.5",
